@@ -93,18 +93,36 @@ An example for making remote BoneScript calls and starting the secure server is 
 
 ### Suggestions/Improvements
 
-* [**module.exports instead of exports**](https://github.com/beagleboard/bonescript/issues/24) - 
-* [**Node-style Callbacks**](https://github.com/beagleboard/bonescript/issues/38) - 
-* [**Callback Documentation**](https://github.com/beagleboard/bonescript/issues/42) - 
-* [**TypeScript Definition**](https://github.com/beagleboard/bonescript/issues/46) - 
+These are issues that deal with suggestion/improvements tp the library. These issues come under this category :- 
+
+* [**module.exports instead of exports**](https://github.com/beagleboard/bonescript/issues/24) - This issue deals with replacing the use of exports alias in BoneScript with module.exports <br>
+[**Solution**](https://github.com/jadonk/bonescript/pull/166) - Replaced the use of exports with module.exports as suggested in the issue.
+
+* [**Node-style Callbacks**](https://github.com/beagleboard/bonescript/issues/38) - This issue deals with supporting Node-Style Error first callbacks in BoneScript instead of the old style single object callbacks. <br>
+[**Solution**](https://github.com/jadonk/bonescript/pull/174) - Added support for Node-Style error first callbacks and also retained backward compatibility for old-style callbacks by choosing the callback type based on `callback.length` property.
+
+* [**Callback Documentation**](https://github.com/beagleboard/bonescript/issues/42) - This issue deals with standardizing the BoneScript callback functions and adding proper documentation for the callbacks. <br>
+[**Solution**](https://github.com/jadonk/bone101/commit/26929563c5297c842c86192154f421e497eb2066) - After adding the support for Node-Style Callbacks, the bone101 BoneScript Documentation was modified to include a detailed documentation of the supported new style callbacks.
+
+* [**TypeScript Definition**](https://github.com/beagleboard/bonescript/issues/46) - This issue deals with adding TypeScript definitions for BoneScript methods.<br>
+[**Solution**](https://github.com/jadonk/bonescript/pull/176) - Starting from the TypeScript definitions written by the issue reporter, some modifications were made and the  definitions were bundled with BoneScript.
 
 ### Bugs/Compatibility Issues
 
-* [**PWM UDEV delays**](https://github.com/beagleboard/bonescript/issues/44) - 
-* [**Spikes in PWM Output**](https://github.com/beagleboard/bonescript/issues/26) - 
-* [**PinMux Errors**](https://github.com/beagleboard/bonescript/issues/34) - 
-* [**Handle case when debugfs not mounted**](https://github.com/beagleboard/bonescript/issues/16) - 
-* [**Analogwrite Error**](https://github.com/beagleboard/bonescript/issues/43) - 
+* [**PWM UDEV delays**](https://github.com/beagleboard/bonescript/issues/44) - This issue deals with PWM failing in User mode due to delay in setting up permissions by Udev .<br>
+[**Solution**](https://github.com/jadonk/bonescript/pull/173) - Using async.js methods the corresponding file with permission issue was accessed continously until no `EACCES` error was thrown, the solution works well after an average of five repeated access on the file.
+
+* [**Spikes in PWM Output**](https://github.com/beagleboard/bonescript/issues/26) - This issue deals with the occurrence of random spikes in PWM output when writing zero duty cycle PWM to a pin.<br>
+[**Solution**](https://github.com/jadonk/bonescript/pull/171) - when writing zero duty/frequency PWM to a pin, the output of the pin was disabled so as to suppress any occurrence of spikes in output.The spikes in PWM Output was fixed and a demonstration video for the PWM output before and after the changes is available [**here**](https://www.youtube.com/watch?v=_CiSsroef18&feature=youtu.be)
+
+* [**PinMux Errors**](https://github.com/beagleboard/bonescript/issues/34) - This issue deals with some errors in PinMux defintions of a pin(P8_40) in BoneScript.<br>
+[**Solution**](https://github.com/jadonk/bonescript/pull/164) - The errors in the  pinmux defintions for the pin was corrected after cross-checking with the [AM3358 Manual](http://www.ti.com/lit/ds/symlink/am3358.pdf).
+
+* [**Handle case when debugfs not mounted**](https://github.com/beagleboard/bonescript/issues/16) - This issue deals with getPinMode() failing to fetch mux details when debugfs is not mounted.<br>
+[**Solution**](https://github.com/jadonk/bonescript/pull/169) - The issue was fixed by executing the corresponding mount command on getPinMode() call, if debugfs was not already mounted.
+
+* [**Analogwrite Error**](https://github.com/beagleboard/bonescript/issues/43) - This issue partially relates to analogWrite() failling due to Udev delays issue and was fixed when the Udev issue was fixed.
+
 
 ## Improving BeagleBone User Interface
 
