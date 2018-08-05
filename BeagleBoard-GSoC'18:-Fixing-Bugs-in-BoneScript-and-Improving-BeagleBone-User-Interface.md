@@ -7,7 +7,7 @@ This is a Google Summer of Code 2018 project under [BeagleBoard.org Foundation](
 **Code** : [BoneScript](https://github.com/jadonk/bonescript) , [BeagleBone-UI](https://github.com/jadonk/bone101/tree/gh-pages/Support/bone101/UI) ([Live Preview](http://jadonk.github.io/bone101/Support/bone101/UI/))<br>
 **Mentors** : Jason Kridner,  Anuj Deshpande, Michael Welling <br>
 **GSoC Project Page** : https://summerofcode.withgoogle.com/dashboard/project/6558422816784384/overview/ <br>
-**Project Final Video** : TBD <br>
+**Project Final Video** : Will be Updated Soon <br>
 **Project Intro Video** : https://www.youtube.com/watch?v=ZKOccMBiL5s <br>
 
 
@@ -42,6 +42,33 @@ The issues reported at [beagleboard/bonescript/issues]( https://github.com/beagl
 ![BeagleBone User Interface](https://github.com/vaishnav98/bone101/blob/gh-pages/static/images/bbui-screenshot.png)
 <br>
 
+## Trying Out the Project
+
+### BoneScript
+ To try out the changes included in latest BoneScript `beta` release(only a subset of changes), perform :
+ 
+```
+    sudo npm install --unsafe-perm -g bonescript@beta
+```
+
+To try out the entire set of changes made, perform :
+
+```
+    sudo npm install --unsafe-perm -g vaishnav98/bonescript#gsoc18
+```
+
+### BeagleBone-UI
+
+To try out the live demo , head over to [**BeagleBone UI**](https://jadonk.github.io/bone101/Support/bone101/UI/)
+
+To Serve the  Project locally, 
+```
+     git clone https://github.com/vaishnav98/bone101
+     cd bone101
+     jekyll serve
+
+Navigate to the BeagleBone-UI from the bone101 landing page
+```
 ## Fixing Bugs in BoneScript
 
 [**BoneScript**](https://www.npmjs.com/package/bonescript) library even though being widely used by BeagleBone users has some bugs and unfinished features.The primary aim of this project was to solve most of the open issues reported and add more features which will improve the User Experience.The approach followed for solving the issues are briefly described under the following topics(_title for each issue links to the corresponding issue reported & the solution links to the corresponding merged pull request/commit_).
@@ -128,11 +155,23 @@ These are issues that deal with suggestion/improvements tp the library. These is
 
 [ BeagleBone User Interface](https://jadonk.github.io/bone101/Support/bone101/UI/) is a browser based interactive interface that helps users to interact with a BeagleBone with minimal to no coding experience.The BBUI features a drag and drop interface that helps the user to play with the ADC pins, digital (inputs, outputs, pwms) pins, and the user LEDs on the board, it also features a Graph drawing interface that plots the  live status of the pins.Currently the BeagleBone UI Supports BeagleBone Black, BeagleBone Blue, PocketBeagle, BeagleBone Green and PocketBeagle with BaconBits Cape.A demonstration video of the BeagleBone User Interface is available [**here**](https://www.youtube.com/watch?v=beSEHp7i1MU)
 
+![bbui](https://user-images.githubusercontent.com/37137606/43690176-44a2d254-9923-11e8-9928-c56dc0105bea.png)
+<br>
+[**See BBUI Code Documentation here**](https://github.com/vaishnav98/bone101/blob/gh-pages/Support/bone101/UI/README.md)
 ### PocketBeagle Support
-### BaconBits Support
-### BeagleBone Blue Support
 
+The BeagleBone User Interface currently supports the ADC pins, digital (inputs, outputs, pwms) pins, and the user LEDs on the PocketBeagle board:
+![pbui](https://user-images.githubusercontent.com/37137606/43690242-9bd9a07e-9924-11e8-9c5c-17d69d3e20e2.png)
+
+### BaconBits Support
+The BeagleBone User Interface currently supports the RGB LED and Thumbwheel(other than the above listed PocketBeagle Support) on a PocketBeagle board with Baconbits Cape:
+![bacon](https://user-images.githubusercontent.com/37137606/43690258-e06abd4a-9924-11e8-8708-736b207ef82d.png)
+### BeagleBone Blue Support
+The BeagleBone User Interface currently supports the user LEDs, Servos, Motors on the BeagleBone Blue board:
+![blue](https://user-images.githubusercontent.com/37137606/43690266-05a4ddf2-9925-11e8-82da-485b64dfc680.png)
 ## Conclusion
+
+I would like to thank all the Mentors and Org Admins under BeagleBoard.org Foundation, specially Jason Kridner for the continued support and guidance to improve the project.This project has been a wonderful learning experience for me, some of the goals of the project has not been achieved completely and i hope to contribute to achieve those goals and also work on the main stretch goal of the project (improving Blockly BoneScript) after GSoC.Also would like to thank Google for putting up such a wonderful opportunity for students. 
 
 ## Additional Details
 
