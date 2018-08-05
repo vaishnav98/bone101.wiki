@@ -44,20 +44,52 @@ The issues reported at [beagleboard/bonescript/issues]( https://github.com/beagl
 
 ## Fixing Bugs in BoneScript
 
-[**BoneScript**](https://www.npmjs.com/package/bonescript) library even though being widely used by BeagleBone users has some bugs and unfinished features.The primary aim of this project was to solve most of the open issues reported and add more features which will improve the User Experience.The approach followed for solving the issues are briefly described under the following topics.
+[**BoneScript**](https://www.npmjs.com/package/bonescript) library even though being widely used by BeagleBone users has some bugs and unfinished features.The primary aim of this project was to solve most of the open issues reported and add more features which will improve the User Experience.The approach followed for solving the issues are briefly described under the following topics(_title for each issue links to the corresponding issue reported & the solution links to the corresponding merged pull request/commit_).
 
 ### Feature Requests
 
 These are issues that deal with requests to add some additional features to BoneScript which improves the usability of the library. These issues come under this category :- 
 
-* **Add C Module Support**
-* **Interchanging Analog and Digital Functions**
-* **HCSR04 UltraSound Sensor Support**
-* **Remote BoneScript Upload**
-* **Support for Snappy Ubuntu Core**
-* **Smooth PWM Output**
-* **BeagleBone Blue Servo, IMU, BMP Support**
+* [**Add C Module Support**](https://github.com/beagleboard/bonescript/issues/13) - This issue relates with adding support for C Modules that are compiled on the target without writing separate bindings for each function.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Solution**](https://github.com/jadonk/bonescript/pull/170) - External C module support was achieved in BoneScript using [ffi library](https://www.npmjs.com/package/ffi) , the documentation for the newly <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; exposed functions and some examples are available [**here**](https://github.com/jadonk/bone101/tree/gh-pages/examples/extras/C-modulesFromJS) (also see [**here**](http://beagleboard.github.io/bone101/Support/BoneScript/loadCModule/))
+* [**Interchanging Analog and Digital Functions**](https://github.com/beagleboard/bonescript/issues/17) - This issue relates to adding features that make the user possible to use digital write/read functions on PWM/Analog pins and similarly analog read/write on digital pins.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Solution**](https://github.com/jadonk/bonescript/pull/171) ([also #162](https://github.com/jadonk/bonescript/pull/162)) - The solution was implemented as described in the issue itself: 
+```
+digitalRead on AIN: if value > 0.5 then return HIGH, otherwise return LOW
+analogRead on DIN: return 0 or 1 depending on digital state
+digitalWrite on PWM: set duty cycle to 0 or 1
+analogWrite on DOUT: if value > 0.5 then set to HIGH, otherwise set to LOW
+```
+* [**HCSR04 UltraSound Sensor Support**](https://github.com/beagleboard/bonescript/issues/32) - This issue deals with adding support for HCSR04 UltraSound Sensor in BoneScript.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Solution**](https://github.com/vaishnav98/bonescript/blob/pru-support/src/pru.js) - The issue was not completely solved as a working PRU firmware for acquiring HCSR04 sensor readings could not be <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; found, however a general PRU firmware Loading support for BoneScript was added, the documentation for the newly exposed <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; functions and examples are available [here](https://github.com/vaishnav98/bonescript_pruexamples).
 
+* [**Remote BoneScript Upload**](https://github.com/beagleboard/bonescript/issues/49) - This issue deals with adding support for remotely uploading BoneScript code to the board in a secure manner.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Solution**](https://github.com/jadonk/bonescript/pull/175) - The Remote Script upload solution was implemented making use of the already existing BoneScript RPC Server, also a <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; socket.io middleware based hash challenge authentication was implemented for a secure solution.The secure server can be <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; started by creating a configuration file at the path `/etc/default/bonescript` with the following contents :  
+```
+{
+ "hash": true,
+ "passphrase":"9f735e0df9a1ddc702bf0a1a7b83033f9f7153a00c29de82cedadc9957289b05"(replace with your password hash SHA256),
+ "port": 8000 ,
+ "directory": "/usr/share/bone101"
+ }
+(or)
+{
+ "hash": false,
+ "passphrase":"testpassword"(replace with your password),
+ "port": 8000 ,
+ "directory": "/usr/share/bone101"
+ }
+```
+An example for making remote BoneScript calls and starting the secure server is demonstrated [**here**](https://github.com/vaishnav98/bonescript/blob/master/test/test-rpc_secure.js)
+
+* [**Support for Snappy Ubuntu Core**](https://github.com/beagleboard/bonescript/issues/48) - This issue relates to providing steps for installing BoneScript on Snappy Ubuntu Core and providing instructions for creating BoneScript projects as [Snap](https://snapcraft.io/) Packages.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Solution**](https://github.com/vaishnav98/bb-blinkusr) - Steps for installing BoneScript and creating BoneScript Snaps on Snappy Ubuntu core were provided and tested on &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; these images for the BeagleBone ( [Ubuntu Core 16](https://github.com/vaishnav98/bb-blinkusr) , [Ubuntu 18.04 ROS Image](https://rcn-ee.net/rootfs/bb.org/testing/2018-06-17/bionic-ros-iot/) )
+
+* [**Smooth PWM Output**](https://github.com/beagleboard/bonescript/issues/30) - This issue relates to fixing the slight disturbances in PWM output(sudden zero duty cycle writes) that occurs while sweeping PWM frequencies.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Solution**](https://github.com/jadonk/bonescript/pull/171) - The disturbances in PWM Output was fixed and a demonstration video for the PWM output before and after the changes &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; is available [**here**](https://www.youtube.com/watch?v=_CiSsroef18&feature=youtu.be)
+
+* [**BeagleBone Blue Servo, IMU, BMP Support**](https://github.com/jadonk/bonescript/issues/177) - This issue relates to adding support for using BeagleBone Blue I/O through BoneScript.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Solution**](https://github.com/jadonk/bonescript/pull/178) - Support for BeagleBone Blue Servos, IMU and BMP was implemented in BoneScript after fixing the build issues and &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; adding the additional  bindings to [node-roboticscape](https://github.com/jadonk/node-roboticscape/pull/5) . A video demonstrating the new features is available [**here**](https://www.youtube.com/watch?v=DJVYEqqzAJI)
 
 ### Suggestions/Improvements
 
@@ -86,6 +118,7 @@ These are issues that deal with requests to add some additional features to Bone
 
 * [**Project Proposal**](https://www.elinux.org/BeagleBoard/GSoC/fix-bugs-bonescript)
 * [**Weekly Project Report Thread**](https://groups.google.com/forum/#!topic/beagleboard-gsoc/s4DJe2uT2Ms)
+* [**BBUI Code Documentation**](https://github.com/vaishnav98/bone101/blob/gh-pages/Support/bone101/UI/README.md)
 * [**BeagleBone UI Test Video**](https://www.youtube.com/watch?v=beSEHp7i1MU)
 * [**BeagleBone UI BeaglBone Blue Test Video**](https://www.youtube.com/watch?v=3E8CzQtrDGg)
 * [**BeagleBone UI BaconBits Cape Prototype Test Video**](https://www.youtube.com/watch?v=T_o67CsHyF0)
