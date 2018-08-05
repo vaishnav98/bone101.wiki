@@ -93,18 +93,18 @@ An example for making remote BoneScript calls and starting the secure server is 
 
 ### Suggestions/Improvements
 
-* **module.exports instead of exports**
-* **Node-style Callbacks**
-* **Callback Documentation**
-* **TypeScript Definition**
+* [**module.exports instead of exports**](https://github.com/beagleboard/bonescript/issues/24) - 
+* [**Node-style Callbacks**](https://github.com/beagleboard/bonescript/issues/38) - 
+* [**Callback Documentation**](https://github.com/beagleboard/bonescript/issues/42) - 
+* [**TypeScript Definition**](https://github.com/beagleboard/bonescript/issues/46) - 
 
 ### Bugs/Compatibility Issues
 
-* **PWM UDEV delays**
-* **Spikes in PWM Output**
-* **PinMux Errors**
-* **Handle case when debugfs not mounted**
-* **Analogwrite Error**
+* [**PWM UDEV delays**](https://github.com/beagleboard/bonescript/issues/44) - 
+* [**Spikes in PWM Output**](https://github.com/beagleboard/bonescript/issues/26) - 
+* [**PinMux Errors**](https://github.com/beagleboard/bonescript/issues/34) - 
+* [**Handle case when debugfs not mounted**](https://github.com/beagleboard/bonescript/issues/16) - 
+* [**Analogwrite Error**](https://github.com/beagleboard/bonescript/issues/43) - 
 
 ## Improving BeagleBone User Interface
 
