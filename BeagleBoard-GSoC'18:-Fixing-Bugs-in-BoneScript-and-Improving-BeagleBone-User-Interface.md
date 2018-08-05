@@ -126,6 +126,8 @@ These are issues that deal with suggestion/improvements tp the library. These is
 
 ## Improving BeagleBone User Interface
 
+[ BeagleBone User Interface](https://jadonk.github.io/bone101/Support/bone101/UI/) is a browser based interactive interface that helps users to interact with a BeagleBone with minimal to no coding experience.The BBUI features a drag and drop interface that helps the user to play with the ADC pins, digital (inputs, outputs, pwms) pins, and the user LEDs on the board, it also features a Graph drawing interface that plots the  live status of the pins.Currently the BeagleBone UI Supports BeagleBone Black, BeagleBone Blue, PocketBeagle, BeagleBone Green and PocketBeagle with BaconBits Cape.A demonstration video of the BeagleBone User Interface is available [**here**](https://www.youtube.com/watch?v=beSEHp7i1MU)
+
 ### PocketBeagle Support
 ### BaconBits Support
 ### BeagleBone Blue Support
