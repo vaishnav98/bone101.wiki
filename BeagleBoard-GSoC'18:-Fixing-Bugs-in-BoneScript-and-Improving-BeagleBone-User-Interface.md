@@ -7,7 +7,7 @@ This is a Google Summer of Code 2018 project under [BeagleBoard.org Foundation](
 **Code** : [BoneScript](https://github.com/jadonk/bonescript) , [BeagleBone-UI](https://github.com/jadonk/bone101/tree/gh-pages/Support/bone101/UI) ([Live Preview](http://jadonk.github.io/bone101/Support/bone101/UI/))<br>
 **Mentors** : Jason Kridner,  Anuj Deshpande, Michael Welling <br>
 **GSoC Project Page** : https://summerofcode.withgoogle.com/dashboard/project/6558422816784384/overview/ <br>
-**Project Final Video** : Will be Updated Soon <br>
+**Project Final Video** : https://youtu.be/94XxXs0rb7E <br>
 **Project Intro Video** : https://www.youtube.com/watch?v=ZKOccMBiL5s <br>
 
 
